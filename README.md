@@ -17,6 +17,8 @@ No frameworks, no build step, no dependencies.
 | `recommendations.html` | Recommendations |
 | `style.css` | All styling. Design tokens live in the `:root` block at the top |
 | `site.js` | Scroll-spy nav, skills filter, copy-to-clipboard, back-to-top, print handling |
+| `sitemap.xml`, `robots.txt` | Page list for search engines |
+| `assets/img/share-card.png` | Preview card shown when a link to the site is shared |
 | `.nojekyll` | Tells GitHub Pages to serve the files as-is rather than running Jekyll |
 | `.gitignore` | Keeps the local preview file out of the repo |
 
