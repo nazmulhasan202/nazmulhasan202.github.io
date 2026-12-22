@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects - Nazmul Hasan</title>
 <meta name="description" content="Research, industry and personal projects by Nazmul Hasan across machine learning, computer vision and optimization.">
-<link rel="stylesheet" href="style.css?v=35">
+<link rel="stylesheet" href="style.css?v=37">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88' font-family='Georgia,serif'>N</text></svg>">
+<script>document.documentElement.classList.add("js")</script>
 </head>
-<body>
+<body class="sub">
 
 <a class="skip" href="#main">Skip to content</a>
 
@@ -44,15 +45,16 @@
 <header class="site-head">
   <div class="head-inner">
     <a class="wordmark" href="index.html">Nazmul Hasan <span>/ Tucson, AZ</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav"><span class="menu-icon" aria-hidden="true"></span>Menu</button>
     <nav id="nav">
-      <a href="index.html#work">Work</a>
-      <a href="index.html#experience">Experience</a>
-      <a href="index.html#education">Education</a>
-      <a href="index.html#skills">Skills</a>
-      <a href="index.html#honors">Honors</a>
-      <a href="index.html#recommendations">Recommendations</a>
+      <a href="index.html">Home</a>
+      <a href="experience.html">Experience</a>
+      <a href="education.html">Education</a>
+      <a href="projects.html" class="current" aria-current="page">Projects</a>
       <a href="publications.html">Publications</a>
-      <a href="projects.html" class="current">Projects</a>
+      <a href="skills.html">Skills</a>
+      <a href="honors.html">Honors</a>
+      <a href="recommendations.html">Recommendations</a>
     </nav>
   </div>
 </header>
@@ -62,24 +64,184 @@
 
 <section class="hero">
 <div class="wrap">
-  <p class="kicker">Nazmul Hasan</p>
   <h1>Projects</h1>
   <p class="lede">
-    Research, industry and personal projects. The four selected projects are on the <a href="index.html#work">front page</a>. This is the
-    full list, including course and personal work. Each project carries a colored area tag.
+    Industry, research and personal projects, including course work. Each project carries a colored
+    area tag. My dissertation is described on the <a href="education.html#dissertation">Education page</a>.
   </p>
   <ul class="area-legend" aria-label="Project areas"><li class="area a-opt">Optimization</li><li class="area a-ds">Data science</li><li class="area a-ml">Machine learning</li><li class="area a-cv">Computer vision</li></ul>
 </div>
 </section>
 
-<section class="tone-cream">
+<section id="selected" class="tone-cream">
 <div class="wrap">
-  <div class="sec-head"><p class="sec-label"><span class="sec-n">01</span>Research</p><h2>Research</h2><div class="sec-rule"></div></div>
+  <div class="sec-head"><h2>Industry projects</h2><div class="sec-rule"></div></div>
+
+  <article class="card" id="wd">
+    <div class="card-meta"><span class="org-badge" aria-hidden="true">WD</span><span class="org">Western Digital</span><span class="when">Summer 2026</span></div>
+    <h3>Supply allocation optimization engine</h3>
+    <p>
+      Hard drive supply was allocated first come, first served. I replaced that with a max-min
+      fairness linear program in FICO Xpress that maximizes the minimum weeks of supply across
+      customers within each supply pool.
+    </p>
+    <ul class="metrics">
+      <li><span class="n">~12,000</span><span class="l">allocation decisions per run</span></li>
+      <li><span class="n">400+ / 200+</span><span class="l">products / customers</span></li>
+      <li><span class="n">&lt; 1 min</span><span class="l">solve time</span></li>
+      <li><span class="n">7</span><span class="l">live Oracle sources</span></li>
+    </ul>
+    <p>
+      Presented the completed engine to senior leadership, including the ITLT team. It is in user
+      testing now.
+    </p>
+    <div class="card-figs">
+      <figure class="shot">
+        <a href="assets/img/projects/wd-optimization-workflow.jpg"><img src="assets/img/projects/wd-optimization-workflow.jpg" width="1280" height="720" loading="lazy" alt="Diagram of the five-stage optimization engine workflow, from internal database through ingest, aggregate, integrate, validate and optimize, to allocation results and flagged anomalous cases"></a>
+        <figcaption>The optimization engine workflow, from raw data to allocation results and flagged cases</figcaption>
+      </figure>
+    </div>
+    <details class="disc">
+      <summary>How it was built</summary>
+      <div class="disc-body">
+        <p>
+          <strong>The model was the smaller half.</strong> Underneath it sits an end-to-end Python and
+          pandas pipeline across seven live Oracle sources: supply, statistical forecast,
+          point-of-sale sell-through, channel inventory, confirmed backlog and pegged supply. I
+          diagnosed and repaired a 0% key-match defect between two of those sources, built a
+          four-level hierarchical imputation for missing sell-through, and corrected a fiscal
+          calendar timing mismatch that had been quietly shifting results by a week.
+        </p>
+        <p>
+          <strong>Where the LP ran out.</strong> The base formulation could not resolve week-level
+          shortfalls, so I designed a separate two-pass rollover algorithm: a forward drain followed
+          by a LIFO surplus carry.
+        </p>
+        <p>
+          <strong>Architecture.</strong> Two independently deployable services, a Streamlit pipeline
+          and interface tier and an isolated FICO Xpress solver tier, communicating through a shared
+          handoff database. Scenario storage is immutable, so any run can be replayed for audit.
+        </p>
+        <p>
+          <strong>What planners actually see.</strong> A Streamlit and Plotly dashboard with planning
+          horizon controls, business filters, customer-group and location-level targets, and Excel
+          and CSV export. I wrote the full technical handover document before leaving.
+        </p>
+        <p>
+          Worked across sales operations, strategy and business applications teams. I also directed
+          Devin, an AI coding agent, for implementation-heavy tasks while keeping ownership of the
+          algorithm and the architecture.
+        </p>
+      </div>
+    </details>
+    <ul class="tags"><li class="area a-opt">Optimization</li><li>Linear programming</li><li>FICO Xpress</li><li>Oracle</li><li>Pandas</li><li>Streamlit</li><li>Supply chain</li></ul>
+  </article>
+
+  <article class="card" id="qcre">
+    <div class="card-meta"><span class="org-badge" aria-hidden="true">QC</span><span class="org">IISE QCRE Data Challenge</span><span class="when">2026</span><span class="flag">1st place</span></div>
+    <h3>Defect detection in packaging images</h3>
+    <p>
+      I led a three-person team to first place. The task was detecting perforation defects in
+      packaging images. The problem and dataset came from an industry partner,
+      Five Star Management Group. Rather than training a deep network, we tied each defect type to a
+      measurable physical or geometric feature and detected it through morphological image
+      processing.
+    </p>
+    <ul class="metrics">
+      <li><span class="n">1.9913 / 2.0</span><span class="l">competition score</span></li>
+      <li><span class="n">&gt; 99%</span><span class="l">accuracy and F1</span></li>
+      <li><span class="n">0.58 s</span><span class="l">per image, CPU only</span></li>
+      <li><span class="n">23 teams</span><span class="l">29 institutions, 4 countries</span></li>
+    </ul>
+    <p>
+      The result is interpretable, needs no GPU, and is fast enough for high-throughput inspection.
+      It beat the deep learning entries.
+    </p>
+    <div class="card-figs">
+      <figure class="shot">
+        <a href="assets/img/projects/qcre-2026-slide.jpg"><img src="assets/img/projects/qcre-2026-slide.jpg" width="3878" height="1818" loading="lazy" alt="Flowchart of the physics-informed pipeline: input grayscale image, perforation zone discovery, a first decision check, region extraction, per-zone checks, then labels for each defect type"></a>
+        <figcaption>The decision flow: each defect type is tied to a measurable physical or geometric check</figcaption>
+      </figure>
+    </div>
+    <details class="disc">
+      <summary>Why we did not use deep learning</summary>
+      <div class="disc-body">
+        <p>
+          A competition leaderboard rewards accuracy, but a factory rewards something else: a
+          quality engineer has to be able to say why a part was rejected, and the line will not wait
+          for a GPU. Those two constraints pointed away from a learned feature extractor.
+        </p>
+        <p>
+          So we inverted the usual approach. For each defect class we asked what physically
+          distinguishes it, expressed that as a geometric or morphological property, and built a
+          detector for that property directly. The pipeline carries no trained weights, which means
+          nothing drifts, nothing needs retraining on a new batch, and every decision traces back to
+          a measurable quantity.
+        </p>
+        <p>
+          Dataset provided by Five Star Management Group. Team: Mohamed Ibrahim and Ryan Mowlai,
+          University of Arizona.
+        </p>
+      </div>
+    </details>
+    <ul class="tags"><li class="area a-cv">Computer vision</li><li>Morphological processing</li><li>Interpretability</li><li>Edge deployment</li></ul>
+  </article>
+
+  <article class="card" id="roche">
+    <div class="card-meta"><span class="org-badge" aria-hidden="true">RO</span><span class="org">Roche</span><span class="when">2026</span></div>
+    <h3>MILP staff task distribution tool</h3>
+    <p>
+      Coordinators were matching qualifications, respecting staffing limits and handling operational
+      constraints by hand every morning, across dozens of people and tasks. Workload came out uneven
+      and urgent work kept landing on the same few individuals.
+    </p>
+    <p>
+      I led the optimization and tool development: two Mixed-Integer Linear Programming models run
+      in sequence, the first maximizing coverage breadth across the team, the second minimizing
+      workload imbalance while balancing urgent assignments. A coordinator uploads an input file and
+      receives recommended assignments through an interactive dashboard within minutes.
+    </p>
+    <div class="card-figs">
+      <figure class="shot">
+        <a href="assets/img/projects/roche-poster-group.jpg"><img src="assets/img/projects/roche-poster-group.jpg" width="800" height="449" loading="lazy" alt="Six team members standing beside a poster titled Operational Insights and Enhancing Workflow Efficiency, with Roche and Eller logos"></a>
+        <figcaption>The project team beside the Roche workflow efficiency poster</figcaption>
+      </figure>
+    </div>
+    <details class="disc">
+      <summary>Designing for people who will not open a terminal</summary>
+      <div class="disc-body">
+        <p>
+          The users are operational coordinators, not engineers. A tool they cannot run is worth
+          nothing regardless of how good the formulation is, so usability drove most of the design
+          decisions: a single launcher, a file picker instead of a command line argument, an HTML
+          dashboard in the browser they already have open, and export options for the formats they
+          already pass around.
+        </p>
+        <p>
+          I also wrote a detailed user guide so a new coordinator can be onboarded without
+          hands-on training from us. The tool is moving into real operational use rather than
+          sitting in a repository.
+        </p>
+        <p>
+          Supervised by Dr. S. J. Youn at the University of Arizona, coordinated with the industry
+          sponsor. Teammates Sandhya Rangaswamy, Yashwin Krishnakanth S, Gaurv Singh and
+          Samarie Tavenner led other parts of the engagement.
+        </p>
+      </div>
+    </details>
+    <ul class="tags"><li class="area a-opt">Optimization</li><li>MILP</li><li>Decision support</li><li>Scheduling</li><li>Deployment</li></ul>
+  </article>
+</div>
+</section>
+
+<section class="tone-warm">
+<div class="wrap">
+  <div class="sec-head"><h2>Research projects</h2><div class="sec-rule"></div></div>
 
   <article class="card">
     <div class="card-meta"><span class="org">NASA Glenn, Lockheed Martin</span><span class="when">PhD research</span></div>
     <h3>Ensemble ML for anomaly detection in laser powder bed fusion</h3>
-    <p>Real-time photodiode sensor data feeding ensemble models that detect overheating layer by layer, at F1 = 0.865, a 9.66% improvement over the prior state of the art. Porosity models reach F1 = 0.879.</p>
+    <p>Real-time photodiode sensor data feeding ensemble models that detect overheating layer by layer, at F1 = 0.865, a 9.66% improvement over the prior state of the art.</p>
     <ul class="tags"><li class="area a-ml">Machine learning</li><li>Anomaly detection</li><li>Sensor data</li><li>Ensemble methods</li></ul>
   </article>
 
@@ -128,24 +290,12 @@
     <ul class="tags"><li class="area a-opt">Optimization</li><li>Reliability-based design</li><li>Multidisciplinary optimization</li><li>Injection molding</li></ul>
   </article>
 
-  <article class="card">
-    <div class="card-meta"><span class="org">Course project, Advanced Statistical Regression Analysis</span><span class="when">2023</span></div>
-    <h3>Regression analysis for synchronizing in-process sensors in laser powder bed fusion</h3>
-    <p>Regression analyses to align signals from two in-process monitoring sensors, an FPGA signal and an MPM signal, by estimating the initial time shift between them.</p>
-    <div class="card-figs">
-      <figure class="shot">
-        <a href="assets/img/projects/lpbf-signal-sync.png"><img src="assets/img/projects/lpbf-signal-sync.png" width="1200" height="824" loading="lazy" alt="Plot of scaled FPGA and MPM signals against timestamp, marking the initial time shift between them"></a>
-        <figcaption>FPGA and MPM signals before alignment, with the initial time shift marked</figcaption>
-      </figure>
-    </div>
-    <ul class="tags"><li class="area a-ds">Data science</li><li>Regression</li><li>Sensor synchronization</li><li>Process monitoring</li></ul>
-  </article>
 </div>
 </section>
 
-<section class="tone-warm">
+<section class="tone-cream">
 <div class="wrap">
-  <div class="sec-head"><p class="sec-label"><span class="sec-n">02</span>Personal projects</p><h2>Personal projects</h2><div class="sec-rule"></div></div>
+  <div class="sec-head"><h2>Personal projects</h2><div class="sec-rule"></div></div>
 
   <article class="card">
     <div class="card-meta"><span class="org">Open source</span><span class="when">2025</span></div>
@@ -205,21 +355,47 @@
 </div>
 </section>
 
-<section class="tone-cream">
+<section class="tone-warm">
 <div class="wrap">
-  <div class="sec-head"><p class="sec-label"><span class="sec-n">03</span>Earlier projects</p><h2>Earlier projects</h2><div class="sec-rule"></div></div>
+  <div class="sec-head"><h2>Course and internship projects</h2><div class="sec-rule"></div></div>
+
+  <h3 class="sub-head group-head">PhD, University of Arizona</h3>
 
   <article class="card">
-    <div class="card-meta"><span class="org">BUET</span><span class="when">2018</span></div>
-    <h3>Multi-objective optimization of a face milling operation</h3>
+    <div class="card-meta"><span class="org">MIS 556, Generative AI for Business</span><span class="when">2025</span></div>
+    <h4>LLM applications</h4>
+    <p>An API pipeline for sentiment analysis of Amazon reviews, and an automated extraction and synthesis tool for financial report insights.</p>
+    <ul class="tags"><li class="area a-ml">Machine learning</li><li>LLM</li><li>NLP</li><li>Sentiment analysis</li></ul>
+  </article>
+
+  <article class="card">
+    <div class="card-meta"><span class="org">STAT 571A, Advanced Statistical Regression Analysis</span><span class="when">2023</span></div>
+    <h4>Regression analysis for synchronizing in-process sensors in laser powder bed fusion</h4>
+    <p>Regression analyses to align signals from two in-process monitoring sensors, an FPGA signal and an MPM signal, by estimating the initial time shift between them.</p>
+    <div class="card-figs">
+      <figure class="shot">
+        <a href="assets/img/projects/lpbf-signal-sync.png"><img src="assets/img/projects/lpbf-signal-sync.png" width="1200" height="824" loading="lazy" alt="Plot of scaled FPGA and MPM signals against timestamp, marking the initial time shift between them"></a>
+        <figcaption>FPGA and MPM signals before alignment, with the initial time shift marked</figcaption>
+      </figure>
+    </div>
+    <ul class="tags"><li class="area a-ds">Data science</li><li>Regression</li><li>Sensor synchronization</li><li>Process monitoring</li></ul>
+  </article>
+
+  <h3 class="sub-head group-head">M.Sc., BUET</h3>
+
+  <article class="card">
+    <div class="card-meta"><span class="when">2018</span></div>
+    <h4>Multi-objective optimization of a face milling operation</h4>
     <p>Implemented and compared five multi-objective routines in MATLAB: global criterion, lexicographic, weighted sum, epsilon-constraint and a genetic algorithm.</p>
     <p class="card-links"><a href="https://arxiv.org/abs/2301.09166v1" target="_blank" rel="noopener">arXiv preprint</a></p>
     <ul class="tags"><li class="area a-opt">Optimization</li><li>Multi-objective optimization</li><li>MATLAB</li></ul>
   </article>
 
+  <h3 class="sub-head group-head">B.Sc., BUET</h3>
+
   <article class="card">
-    <div class="card-meta"><span class="org">BUET</span><span class="when">2016</span></div>
-    <h3>Robotic arm design and control</h3>
+    <div class="card-meta"><span class="when">2016</span></div>
+    <h4>Robotic arm design and control</h4>
     <p>A 3D CAD model of the Robotek II robotic arm together with control algorithms automating motion sequences for simulated industrial operations.</p>
     <div class="card-figs">
       <figure class="shot">
@@ -235,24 +411,17 @@
   </article>
 
   <article class="card">
-    <div class="card-meta"><span class="org">Course projects</span><span class="when">2024 - 2025</span></div>
-    <h3>LLM applications</h3>
-    <p>An API pipeline for sentiment analysis of Amazon reviews, and an automated extraction and synthesis tool for financial report insights.</p>
-    <ul class="tags"><li class="area a-ml">Machine learning</li><li>LLM</li><li>NLP</li><li>Sentiment analysis</li></ul>
-  </article>
-
-  <article class="card">
-    <div class="card-meta"><span class="org">LafargeHolcim</span><span class="when">2016</span></div>
-    <h3>Cement bag loading time study and storage layout</h3>
+    <div class="card-meta"><span class="flag">Internship</span><span class="org">LafargeHolcim</span><span class="when">2016</span></div>
+    <h4>Cement bag loading time study and storage layout</h4>
     <p>An analytical model of manual cement bag loading built from a comprehensive time study, plus a space-efficient floor layout for palletized storage that raised inventory capacity by roughly 9.7%.</p>
     <ul class="tags"><li>Time study</li><li>Facility layout</li><li>Industrial engineering</li></ul>
   </article>
 </div>
 </section>
 
-<section class="tone-warm">
+<section class="tone-cream">
 <div class="wrap">
-  <div class="sec-head"><p class="sec-label"><span class="sec-n">04</span>CAD and design</p><h2>CAD and design</h2><div class="sec-rule"></div></div>
+  <div class="sec-head"><h2>CAD and design projects</h2><div class="sec-rule"></div></div>
   <p class="lede">Design projects from my B.Sc. years at BUET, including CAD models in CATIA and SolidWorks.</p>
   <div class="photo-wall tiles">
     <figure class="shot">
@@ -298,6 +467,6 @@
 </div>
 </div>
 
-<script src="site.js?v=5" defer></script>
+<script src="site.js?v=6" defer></script>
 </body>
 </html>

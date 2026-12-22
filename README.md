@@ -7,9 +7,14 @@ No frameworks, no build step, no dependencies.
 
 | File | Purpose |
 |---|---|
-| `index.html` | Landing page: positioning, stats, four deep-dive work cards, experience, education with expandable coursework, filterable skills, certifications, honors, contact |
-| `publications.html` | All six peer-reviewed papers with key results, links and one-click citation copy |
-| `projects.html` | Fuller project catalog: research, self-driven and earlier work |
+| `index.html` | Home: introduction, career highlights, four featured project cards, contact |
+| `experience.html` | Work experience timeline |
+| `education.html` | Degrees, coursework and the PhD dissertation with its four thrusts |
+| `projects.html` | Selected projects in detail, then research, personal, earlier and CAD work |
+| `publications.html` | All six peer-reviewed papers with key results, links and citation copy |
+| `skills.html` | Filterable skills and certifications |
+| `honors.html` | Honors, awards and photos |
+| `recommendations.html` | Recommendations |
 | `style.css` | All styling. Design tokens live in the `:root` block at the top |
 | `site.js` | Scroll-spy nav, skills filter, copy-to-clipboard, back-to-top, print handling |
 | `.nojekyll` | Tells GitHub Pages to serve the files as-is rather than running Jekyll |
@@ -18,6 +23,9 @@ No frameworks, no build step, no dependencies.
 `_preview.html` is a generated single-file copy with the CSS and JS inlined, used
 only for previewing the page inside Claude. It is gitignored and is not part of
 the site. Regenerate it after edits if you want another preview.
+
+The header, profile panel and footer are repeated in each HTML file, so a change to any of
+them must be made in all eight.
 
 ## Interactive features
 
@@ -59,11 +67,3 @@ Colors, spacing and the text measure are CSS custom properties in `:root` at the
 top of `style.css`. Changing `--accent` restyles every link, section marker,
 metric and tag at once. `--measure` controls the reading width of body text and
 `--page` the overall column.
-
-## Still to add
-
-- A photograph for the landing page
-- Figures or screenshots for the four headline projects, especially the Western
-  Digital planner dashboard and the QCRE defect detection output
-- A resume PDF to link from the landing page
-- Nothing outstanding on content; see the list above for images and the resume PDF

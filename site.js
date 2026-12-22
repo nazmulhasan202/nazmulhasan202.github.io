@@ -52,6 +52,24 @@
     }
   });
 
+  /* ---- phone menu ---- */
+
+  var menuBtn = document.querySelector(".menu-btn");
+  var siteHead = document.querySelector(".site-head");
+  if (menuBtn && siteHead) {
+    var setMenu = function (open) {
+      siteHead.classList.toggle("open", open);
+      menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    };
+    menuBtn.addEventListener("click", function () { setMenu(!siteHead.classList.contains("open")); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && siteHead.classList.contains("open")) { setMenu(false); menuBtn.focus(); }
+    });
+    document.addEventListener("click", function (e) {
+      if (!siteHead.contains(e.target)) setMenu(false);
+    });
+  }
+
   /* ---- skills filter ---- */
 
   var filter = document.getElementById("skill-filter");
