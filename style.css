@@ -888,3 +888,22 @@ footer a:hover { color: #fff; text-decoration: underline; }
 
 .hero p a { color: var(--amber-300); }
 .hero p a:hover { color: #fff; }
+
+/* ---------- brand colors for the profile links ---------- */
+.side-links a, .side-links .copy-btn {
+  background: var(--pill, var(--plum-800)); color: var(--pill-fg, #fff);
+}
+.side-links a:hover, .side-links .copy-btn:hover {
+  background: var(--pill-h, var(--plum-ink)); color: var(--pill-fg, #fff);
+}
+.side-links a[href*="linkedin.com"] { --pill: #0a66c2; --pill-h: #084f98; }
+.side-links a[href*="github.com"]   { --pill: #24292f; --pill-h: #000000; }
+.side-links a[href*="scholar.google"] { --pill: #2a62c4; --pill-h: #1f4c9e; }
+.side-links a[href*="orcid.org"]    { --pill: #a6ce39; --pill-h: #93bb2a; --pill-fg: #18230a; }
+.side-links .split { --pill: #c5221f; --pill-h: #a11b18; background: var(--pill); }
+.side-links .split a, .side-links .split .copy-btn { background: var(--pill); }
+.side-links .split a:hover, .side-links .split .copy-btn:hover { background: var(--pill-h); }
+.side-links .split .copy-btn { border-left: 1px solid rgba(255, 255, 255, 0.45); display: inline-flex; align-items: center; padding-left: 0.55rem; padding-right: 0.55rem; }
+.side-links .split .copy-btn { color: #fff; }
+.side-links .split .copy-btn svg { display: block; }
+.side-links .copy-btn.done { color: #fff; }

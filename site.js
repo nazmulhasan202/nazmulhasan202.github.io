@@ -11,13 +11,21 @@
     var btn = e.target.closest("[data-copy]");
     if (!btn) return;
     var text = btn.getAttribute("data-copy");
-    var original = btn.getAttribute("data-label") || btn.textContent;
+    var isIcon = btn.hasAttribute("data-icon");
+    if (isIcon && !btn._origHTML) btn._origHTML = btn.innerHTML;
+    var original = isIcon ? btn._origHTML : (btn.getAttribute("data-label") || btn.textContent);
+    var CHECK = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+    function setContent(html, text) {
+      if (isIcon) { btn.innerHTML = html; } else { btn.textContent = text; }
+    }
 
     function done(ok) {
-      btn.textContent = ok ? "Copied" : "Press Ctrl+C";
+      setContent(ok ? CHECK : "Ctrl+C", ok ? "Copied" : "Press Ctrl+C");
+      if (isIcon) btn.title = ok ? "Copied" : "Press Ctrl+C to copy";
       btn.classList.toggle("done", ok);
       setTimeout(function () {
-        btn.textContent = original;
+        if (isIcon) { btn.innerHTML = original; btn.title = "Copy email address"; } else { btn.textContent = original; }
         btn.classList.remove("done");
       }, 1800);
     }
